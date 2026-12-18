@@ -28,7 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
-            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
             label1 = new Label();
             panel1 = new Panel();
             panel2 = new Panel();
@@ -42,10 +42,10 @@
             label4 = new Label();
             label3 = new Label();
             label2 = new Label();
-            textBox4 = new TextBox();
-            textBox3 = new TextBox();
-            textBox2 = new TextBox();
-            textBox1 = new TextBox();
+            txtName = new TextBox();
+            txtEmail = new TextBox();
+            txtCourse = new TextBox();
+            txtID = new TextBox();
             dataGridView1 = new DataGridView();
             ID = new DataGridViewTextBoxColumn();
             name = new DataGridViewTextBoxColumn();
@@ -94,10 +94,10 @@
             panel2.Controls.Add(label4);
             panel2.Controls.Add(label3);
             panel2.Controls.Add(label2);
-            panel2.Controls.Add(textBox4);
-            panel2.Controls.Add(textBox3);
-            panel2.Controls.Add(textBox2);
-            panel2.Controls.Add(textBox1);
+            panel2.Controls.Add(txtName);
+            panel2.Controls.Add(txtEmail);
+            panel2.Controls.Add(txtCourse);
+            panel2.Controls.Add(txtID);
             panel2.Location = new Point(31, 103);
             panel2.Name = "panel2";
             panel2.Size = new Size(403, 545);
@@ -105,11 +105,14 @@
             // 
             // comboBox2
             // 
+            comboBox2.DropDownStyle = ComboBoxStyle.DropDownList;
             comboBox2.FormattingEnabled = true;
+            comboBox2.Items.AddRange(new object[] { "1", "2", "3", "4" });
             comboBox2.Location = new Point(25, 292);
             comboBox2.Name = "comboBox2";
             comboBox2.Size = new Size(351, 28);
             comboBox2.TabIndex = 15;
+            comboBox2.SelectedIndexChanged += comboBox2_SelectedIndexChanged;
             // 
             // button5
             // 
@@ -120,6 +123,7 @@
             button5.TabIndex = 13;
             button5.Text = "Clear";
             button5.UseVisualStyleBackColor = false;
+            button5.Click += button5_Click;
             // 
             // button4
             // 
@@ -130,6 +134,7 @@
             button4.TabIndex = 12;
             button4.Text = "Delete";
             button4.UseVisualStyleBackColor = false;
+            button4.Click += button4_Click;
             // 
             // Update
             // 
@@ -140,6 +145,7 @@
             Update.TabIndex = 11;
             Update.Text = "Update";
             Update.UseVisualStyleBackColor = false;
+            Update.Click += Update_Click;
             // 
             // button2
             // 
@@ -150,6 +156,7 @@
             button2.TabIndex = 10;
             button2.Text = "Add";
             button2.UseVisualStyleBackColor = false;
+            button2.Click += button2_Click;
             // 
             // label6
             // 
@@ -196,46 +203,48 @@
             label2.TabIndex = 5;
             label2.Text = "Student No.";
             // 
-            // textBox4
+            // txtName
             // 
-            textBox4.Location = new Point(25, 127);
-            textBox4.Name = "textBox4";
-            textBox4.Size = new Size(351, 27);
-            textBox4.TabIndex = 3;
+            txtName.Location = new Point(25, 127);
+            txtName.Name = "txtName";
+            txtName.Size = new Size(351, 27);
+            txtName.TabIndex = 3;
+            txtName.TextChanged += textBox4_TextChanged;
             // 
-            // textBox3
+            // txtEmail
             // 
-            textBox3.Location = new Point(25, 373);
-            textBox3.Name = "textBox3";
-            textBox3.Size = new Size(351, 27);
-            textBox3.TabIndex = 2;
+            txtEmail.Location = new Point(25, 373);
+            txtEmail.Name = "txtEmail";
+            txtEmail.Size = new Size(351, 27);
+            txtEmail.TabIndex = 2;
             // 
-            // textBox2
+            // txtCourse
             // 
-            textBox2.Location = new Point(25, 210);
-            textBox2.Name = "textBox2";
-            textBox2.Size = new Size(351, 27);
-            textBox2.TabIndex = 1;
+            txtCourse.Location = new Point(25, 210);
+            txtCourse.Name = "txtCourse";
+            txtCourse.Size = new Size(351, 27);
+            txtCourse.TabIndex = 1;
             // 
-            // textBox1
+            // txtID
             // 
-            textBox1.Location = new Point(25, 49);
-            textBox1.Name = "textBox1";
-            textBox1.Size = new Size(351, 27);
-            textBox1.TabIndex = 0;
+            txtID.Location = new Point(25, 49);
+            txtID.Name = "txtID";
+            txtID.Size = new Size(351, 27);
+            txtID.TabIndex = 0;
+            txtID.TextChanged += textBox1_TextChanged;
             // 
             // dataGridView1
             // 
             dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dataGridView1.BackgroundColor = SystemColors.ControlLightLight;
-            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle2.BackColor = Color.Pink;
-            dataGridViewCellStyle2.Font = new Font("Segoe UI", 9F);
-            dataGridViewCellStyle2.ForeColor = SystemColors.WindowText;
-            dataGridViewCellStyle2.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
-            dataGridView1.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
+            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle1.BackColor = Color.Pink;
+            dataGridViewCellStyle1.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle1.ForeColor = SystemColors.WindowText;
+            dataGridViewCellStyle1.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
+            dataGridView1.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dataGridView1.Columns.AddRange(new DataGridViewColumn[] { ID, name, Couse, YearLevel, Email });
             dataGridView1.EnableHeadersVisualStyles = false;
@@ -327,15 +336,16 @@
         private Label label1;
         private Panel panel1;
         private Panel panel2;
-        private TextBox textBox1;
-        private TextBox textBox4;
-        private TextBox textBox3;
-        private TextBox textBox2;
+        private TextBox txtID;
+        private TextBox txtEmail;
+        private TextBox txtName;
+        private TextBox txtCourse;
         private Label label6;
         private Label label5;
         private Label label4;
         private Label label3;
         private Label label2;
+
         private Button button5;
         private Button button4;
         private Button Update;
