@@ -17,6 +17,19 @@ namespace Stundent_Information_System
 
         }
 
-  
+        private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
+        }
+
+        private void dataGridView1_ColumnHeadersDefaultCellStyleChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label7_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

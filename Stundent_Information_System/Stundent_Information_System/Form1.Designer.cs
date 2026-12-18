@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            DataGridViewCellStyle dataGridViewCellStyle5 = new DataGridViewCellStyle();
             label1 = new Label();
             panel1 = new Panel();
             panel2 = new Panel();
@@ -46,6 +47,13 @@
             textBox1 = new TextBox();
             dataGridView1 = new DataGridView();
             comboBox2 = new ComboBox();
+            ID = new DataGridViewTextBoxColumn();
+            name = new DataGridViewTextBoxColumn();
+            Couse = new DataGridViewTextBoxColumn();
+            YearLevel = new DataGridViewTextBoxColumn();
+            Email = new DataGridViewTextBoxColumn();
+            label7 = new Label();
+            textBox5 = new TextBox();
             panel1.SuspendLayout();
             panel2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
@@ -69,7 +77,7 @@
             panel1.Controls.Add(label1);
             panel1.Location = new Point(-3, 0);
             panel1.Name = "panel1";
-            panel1.Size = new Size(1086, 74);
+            panel1.Size = new Size(1340, 74);
             panel1.TabIndex = 1;
             // 
             // panel2
@@ -210,13 +218,28 @@
             // 
             // dataGridView1
             // 
+            dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dataGridView1.BackgroundColor = SystemColors.ControlLightLight;
+            dataGridViewCellStyle5.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle5.BackColor = Color.Pink;
+            dataGridViewCellStyle5.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle5.ForeColor = SystemColors.WindowText;
+            dataGridViewCellStyle5.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle5.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle5.WrapMode = DataGridViewTriState.True;
+            dataGridView1.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle5;
             dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView1.Location = new Point(491, 174);
+            dataGridView1.Columns.AddRange(new DataGridViewColumn[] { ID, name, Couse, YearLevel, Email });
+            dataGridView1.EnableHeadersVisualStyles = false;
+            dataGridView1.GridColor = SystemColors.Desktop;
+            dataGridView1.Location = new Point(476, 154);
             dataGridView1.Name = "dataGridView1";
+            dataGridView1.RowHeadersVisible = false;
             dataGridView1.RowHeadersWidth = 51;
-            dataGridView1.Size = new Size(575, 474);
+            dataGridView1.Size = new Size(813, 494);
             dataGridView1.TabIndex = 3;
+            dataGridView1.ColumnHeadersDefaultCellStyleChanged += dataGridView1_ColumnHeadersDefaultCellStyleChanged;
+            dataGridView1.CellContentClick += dataGridView1_CellContentClick;
             // 
             // comboBox2
             // 
@@ -226,12 +249,63 @@
             comboBox2.Size = new Size(351, 28);
             comboBox2.TabIndex = 15;
             // 
+            // ID
+            // 
+            ID.HeaderText = "StudentID";
+            ID.MinimumWidth = 6;
+            ID.Name = "ID";
+            // 
+            // name
+            // 
+            name.HeaderText = "FullName";
+            name.MinimumWidth = 6;
+            name.Name = "name";
+            // 
+            // Couse
+            // 
+            Couse.HeaderText = "Course";
+            Couse.MinimumWidth = 6;
+            Couse.Name = "Couse";
+            // 
+            // YearLevel
+            // 
+            YearLevel.HeaderText = "YearLevel";
+            YearLevel.MinimumWidth = 6;
+            YearLevel.Name = "YearLevel";
+            // 
+            // Email
+            // 
+            Email.HeaderText = "Email";
+            Email.MinimumWidth = 6;
+            Email.Name = "Email";
+            // 
+            // label7
+            // 
+            label7.AutoSize = true;
+            label7.Font = new Font("Segoe UI Semibold", 10.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label7.Location = new Point(490, 112);
+            label7.Name = "label7";
+            label7.Size = new Size(70, 25);
+            label7.TabIndex = 6;
+            label7.Text = "Search:";
+            label7.Click += label7_Click;
+            // 
+            // textBox5
+            // 
+            textBox5.Location = new Point(566, 112);
+            textBox5.Multiline = true;
+            textBox5.Name = "textBox5";
+            textBox5.Size = new Size(723, 29);
+            textBox5.TabIndex = 16;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.Control;
-            ClientSize = new Size(1078, 688);
+            ClientSize = new Size(1334, 688);
+            Controls.Add(textBox5);
+            Controls.Add(label7);
             Controls.Add(panel2);
             Controls.Add(panel1);
             Controls.Add(dataGridView1);
@@ -245,6 +319,7 @@
             panel2.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
             ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
@@ -267,5 +342,12 @@
         private Button button2;
         private DataGridView dataGridView1;
         private ComboBox comboBox2;
+        private DataGridViewTextBoxColumn ID;
+        private DataGridViewTextBoxColumn name;
+        private DataGridViewTextBoxColumn Couse;
+        private DataGridViewTextBoxColumn YearLevel;
+        private DataGridViewTextBoxColumn Email;
+        private Label label7;
+        private TextBox textBox5;
     }
 }
