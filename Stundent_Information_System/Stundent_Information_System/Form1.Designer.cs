@@ -28,10 +28,11 @@
         /// </summary>
         private void InitializeComponent()
         {
-            DataGridViewCellStyle dataGridViewCellStyle5 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
             label1 = new Label();
             panel1 = new Panel();
             panel2 = new Panel();
+            comboBox2 = new ComboBox();
             button5 = new Button();
             button4 = new Button();
             Update = new Button();
@@ -46,7 +47,6 @@
             textBox2 = new TextBox();
             textBox1 = new TextBox();
             dataGridView1 = new DataGridView();
-            comboBox2 = new ComboBox();
             ID = new DataGridViewTextBoxColumn();
             name = new DataGridViewTextBoxColumn();
             Couse = new DataGridViewTextBoxColumn();
@@ -82,7 +82,7 @@
             // 
             // panel2
             // 
-            panel2.BackColor = SystemColors.ControlLight;
+            panel2.BackColor = Color.AntiqueWhite;
             panel2.BorderStyle = BorderStyle.Fixed3D;
             panel2.Controls.Add(comboBox2);
             panel2.Controls.Add(button5);
@@ -102,6 +102,14 @@
             panel2.Name = "panel2";
             panel2.Size = new Size(403, 545);
             panel2.TabIndex = 2;
+            // 
+            // comboBox2
+            // 
+            comboBox2.FormattingEnabled = true;
+            comboBox2.Location = new Point(25, 292);
+            comboBox2.Name = "comboBox2";
+            comboBox2.Size = new Size(351, 28);
+            comboBox2.TabIndex = 15;
             // 
             // button5
             // 
@@ -220,14 +228,14 @@
             // 
             dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dataGridView1.BackgroundColor = SystemColors.ControlLightLight;
-            dataGridViewCellStyle5.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle5.BackColor = Color.Pink;
-            dataGridViewCellStyle5.Font = new Font("Segoe UI", 9F);
-            dataGridViewCellStyle5.ForeColor = SystemColors.WindowText;
-            dataGridViewCellStyle5.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle5.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle5.WrapMode = DataGridViewTriState.True;
-            dataGridView1.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle5;
+            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = Color.Pink;
+            dataGridViewCellStyle2.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle2.ForeColor = SystemColors.WindowText;
+            dataGridViewCellStyle2.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
+            dataGridView1.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dataGridView1.Columns.AddRange(new DataGridViewColumn[] { ID, name, Couse, YearLevel, Email });
             dataGridView1.EnableHeadersVisualStyles = false;
@@ -240,14 +248,6 @@
             dataGridView1.TabIndex = 3;
             dataGridView1.ColumnHeadersDefaultCellStyleChanged += dataGridView1_ColumnHeadersDefaultCellStyleChanged;
             dataGridView1.CellContentClick += dataGridView1_CellContentClick;
-            // 
-            // comboBox2
-            // 
-            comboBox2.FormattingEnabled = true;
-            comboBox2.Location = new Point(25, 292);
-            comboBox2.Name = "comboBox2";
-            comboBox2.Size = new Size(351, 28);
-            comboBox2.TabIndex = 15;
             // 
             // ID
             // 
