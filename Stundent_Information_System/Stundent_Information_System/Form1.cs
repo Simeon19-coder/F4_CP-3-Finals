@@ -73,17 +73,28 @@ namespace Stundent_Information_System
 
         private void button5_Click(object sender, EventArgs e)
         {
-          
+           
         }
 
         private void button4_Click(object sender, EventArgs e)
         {
-            
+           
         }
 
         private void Update_Click(object sender, EventArgs e)
         {
-           
+            if (dataGridView1.CurrentRow == null)
+            {
+                MessageBox.Show("Click a student in the table first.");
+                return;
+            }
+
+            if (MessageBox.Show("Delete this student?", "Confirm",
+                MessageBoxButtons.YesNo) == DialogResult.Yes)
+            {
+                dataGridView1.Rows.Remove(dataGridView1.CurrentRow);
+                button5.PerformClick();
+            }
         }
     }
 }
