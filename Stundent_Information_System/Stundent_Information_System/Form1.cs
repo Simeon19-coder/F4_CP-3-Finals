@@ -50,7 +50,25 @@ namespace Stundent_Information_System
 
         private void button2_Click(object sender, EventArgs e)
         {
-     
+            if (txtID.Text.Trim() == "" || txtName.Text.Trim() == "" || txtCourse.Text.Trim() == "")
+            {
+                MessageBox.Show("Student No., Full Name, and Course are required.");
+                return;
+            }
+
+            foreach (DataGridViewRow row in dataGridView1.Rows)
+            {
+                if (row.Cells[0].Value?.ToString() == txtID.Text.Trim())
+                {
+                    MessageBox.Show("That Student No. already exists.");
+                    return;
+                }
+            }
+
+            dataGridView1.Rows.Add(txtID.Text.Trim(), txtName.Text.Trim(),
+                txtCourse.Text.Trim(), comboBox2.Text, txtEmail.Text.Trim());
+
+            button5.PerformClick();
         }
 
         private void button5_Click(object sender, EventArgs e)
