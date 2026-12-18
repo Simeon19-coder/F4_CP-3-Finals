@@ -73,7 +73,13 @@ namespace Stundent_Information_System
 
         private void button5_Click(object sender, EventArgs e)
         {
-            
+            txtID.Clear();
+            txtName.Clear();
+            txtCourse.Clear();
+            txtEmail.Clear();
+            comboBox2.SelectedIndex = 0;
+            dataGridView1.ClearSelection();
+            txtID.Focus();
         }
 
         private void button4_Click(object sender, EventArgs e)
